@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Documentos - Prestação de Contas</title>
+    
+    <link rel="stylesheet" href="style.css">
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+</head>
+<body>
+
+    <header>
+        <h1>Automatizador de Documentos CSV</h1>
+        <p>1. Exporte sua planilha para CSV. 2. Selecione o arquivo e clique em Gerar.</p>
+    </header>
+
+    <div class="controls">
+        <input type="file" id="csvFile" accept=".csv">
+        <button id="btnGenerate" disabled>Gerar Documentos</button>
+        <button id="btnPrint" disabled onclick="window.print()">Imprimir Todas as Folhas (Salvar PDF)</button>
+    </div>
+
+    <div id="documentContainer">
+        <div id="templateDoc" class="document-page template">
+            <div class="header-doc">
+                <p style="font-size: 1.2em;"><strong>PRESTAÇÃO DE CONTAS</strong></p>
+            </div>
+            
+            <table class="dados-tabela">
+                <tr>
+                    <td class="celula-titulo">Convênio:</td>
+                    <td colspan="3" data-field="Nº DO CONVÊNIO"></td>
+                </tr>
+                <tr>
+                    <td class="celula-titulo">OBJETO:</td>
+                    <td colspan="3" data-field="OBJETO DO CONVÊNIO"></td>
+                </tr>
+                <tr>
+                    <td class="celula-titulo">MUNICÍPIO / ENDEREÇO:</td>
+                    <td colspan="3" data-field="MUNICÍPIO"></td>
+                </tr>
+                <tr>
+                    <td class="celula-titulo">SEI:</td>
+                    <td colspan="3" data-field="SEI"></td>
+                </tr>
+                <tr>
+                    <td class="celula-titulo">Total de Parcelas Previstas:</td>
+                    <td data-field="PARCELAS"></td>
+                    <td class="celula-titulo">Status Final (SITUAÇÃO DO PLEITO):</td>
+                    <td data-field="SITUAÇÃO DO PLEITO"></td>
+                </tr>
+                <tr>
+                    <td class="celula-titulo">Registro Fotográfico / Situação do RVT:</td>
+                    <td id="regFotoStatus"></td>
+                    <td class="celula-titulo">DATA DA PENDÊNCIA:</td>
+                    <td id="regFotoData"></td>
+                </tr>
+                <tr>
+                    <td colspan="4" style="text-align: left; font-style: italic;">
+                        Última informação de medição/status da Parcela:
+                    </td>
+                </tr>
+                <tr>
+                    <td colspan="4" data-field="RELATÓRIO DE VISITA TÉCNICA - RVT" style="font-weight: bold; text-align: center;"></td>
+                </tr>
+            </table>
+        </div>
+        </div>
+    
+    <script src="script.js"></script>
+
+</body>
+</html>

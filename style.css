@@ -1,0 +1,126 @@
+/* ESTILOS GERAIS */
+body {
+    font-family: Arial, sans-serif;
+    margin: 20px;
+    background-color: #f4f4f4;
+}
+h1 {
+    text-align: center;
+}
+
+/* INTERFACE DE CONTROLE */
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    flex-wrap: wrap; 
+}
+
+.controls button, .controls input[type="file"] {
+    flex-grow: 1;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    cursor: pointer;
+    box-sizing: border-box;
+}
+.controls button:hover:not(:disabled) {
+    background-color: #e0e0e0;
+}
+
+/* RESPONSIVIDADE PARA CONTROLES (Celulares) */
+@media (max-width: 600px) {
+    .controls {
+        flex-direction: column; 
+    }
+    .controls button, .controls input[type="file"] {
+        width: 100%; 
+        margin-bottom: 10px; 
+    }
+}
+
+/* VISUALIZAÇÃO DOS DOCUMENTOS */
+/* Esconde o template na visualização normal */
+.template, .document-page {
+    display: none; 
+}
+
+/* Estilo para cada folha gerada */
+.document-page.generated {
+    display: block;
+    background-color: white;
+    padding: 40px;
+    border: 1px solid #ccc;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+    margin-bottom: 20px;
+    min-height: 800px; /* Simula página A4 */
+    overflow-x: auto; /* Permite scroll se a tabela for muito larga */
+}
+
+.header-doc {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* ESTILOS DE TABELA */
+.dados-tabela {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed; 
+}
+.dados-tabela td {
+    border: 1px solid black;
+    padding: 8px;
+    text-align: left;
+    word-wrap: break-word; 
+}
+.celula-titulo {
+    font-weight: bold;
+    width: 25%;
+}
+
+/* RESPONSIVIDADE PARA TABELAS (Telas muito pequenas) */
+@media (max-width: 480px) {
+    .celula-titulo {
+        width: 35%; /* Dá mais espaço para o conteúdo e menos para o título */
+    }
+    .document-page.generated {
+        padding: 15px; 
+    }
+}
+
+
+/* ESTILOS DE IMPRESSÃO (CRUCIAIS PARA PDF) */
+@media print {
+    /* Esconde a interface de controle na impressão */
+    .controls, header {
+        display: none;
+    }
+
+    /* Remove o background e as sombras na impressão */
+    body, #documentContainer {
+        background-color: white;
+        margin: 0;
+        padding: 0;
+    }
+
+    /* Garante que cada folha gerada ocupe uma página e force a quebra */
+    .document-page.generated {
+        display: block;
+        border: none;
+        box-shadow: none;
+        margin: 0;
+        padding: 2cm; /* Margem da página impressa */
+        page-break-after: always; /* FORÇA A QUEBRA DE PÁGINA */
+        min-height: auto;
+    }
+
+    /* Remove a quebra de página no último documento */
+    .document-page.generated:last-child {
+        page-break-after: avoid;
+    }
+}
